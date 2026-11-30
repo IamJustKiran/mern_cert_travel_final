@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel Recommendations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar with all 6 required elements -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✈️</span>
+            <span class="logo-text">Wanderlust</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#about" onclick="showSection('about')">About Us</a></li>
+            <li><a href="#contact" onclick="showSection('contact')">Contact Us</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Enter a destination or keyword (beach, temple, country)...">
+            <button id="searchBtn" onclick="searchRecommendations()">Search</button>
+            <button id="clearBtn" onclick="clearResults()">Clear</button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>EXPLORE DREAM DESTINATIONS</h1>
+                <p>Discover breathtaking beaches, ancient temples, and vibrant countries tailored to your travel dreams. Use the search bar above to explore curated recommendations.</p>
+                <div class="quick-tags">
+                    <span>Try searching:</span>
+                    <button class="tag-btn" onclick="quickSearch('beach')">Beach</button>
+                    <button class="tag-btn" onclick="quickSearch('temple')">Temple</button>
+                    <button class="tag-btn" onclick="quickSearch('country')">Country</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Container -->
+        <div id="resultsSection" class="results-section hidden">
+            <h2 id="resultsTitle">Recommended Destinations</h2>
+            <div id="resultsGrid" class="results-grid"></div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="page-section">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-card">
+                <h3>Our Company</h3>
+                <p>Wanderlust Travel Recommendations is a premier digital travel discovery platform founded in 2024. Our mission is to connect curious travelers with authentic cultural landmarks, serene coastal escapes, and unforgettable international destinations around the globe.</p>
+            </div>
+
+            <div class="about-card">
+                <h3>Guidance &amp; Instructions for Team Members</h3>
+                <ul class="team-guidelines">
+                    <li><strong>Content Curation:</strong> Ensure every recommended destination includes at least two high-resolution, verified images and accurate cultural or geographical descriptions.</li>
+                    <li><strong>Search Keyword Indexing:</strong> Maintain consistent category tagging (<em>beach</em>, <em>temple</em>, <em>country</em>) in <code>travel_recommendation_api.json</code> so users receive accurate results for singular and plural queries.</li>
+                    <li><strong>Customer Support Response SLA:</strong> All inquiries submitted through the Contact Us form must be reviewed and answered within 24 business hours.</li>
+                    <li><strong>Repository &amp; Deployment Hygiene:</strong> Test all UI updates locally before pushing commits to the <code>main</code> branch for GitHub Pages deployment.</li>
+                </ul>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <h4>Aarav Sharma</h4>
+                    <p class="role">Founder &amp; Lead Curator</p>
+                    <p>Specializes in Asian heritage sites and coastal destinations.</p>
+                </div>
+                <div class="team-member">
+                    <h4>Elena Rostova</h4>
+                    <p class="role">Head of Travel Operations</p>
+                    <p>Manages international partnerships and destination verification.</p>
+                </div>
+                <div class="team-member">
+                    <h4>Marcus Vance</h4>
+                    <p class="role">Frontend &amp; UX Lead</p>
+                    <p>Ensures seamless search experience and responsive design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p class="subtitle">Have questions about a destination or want to suggest a place? Reach out to our team!</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><strong>Email:</strong> support@wanderlust-travel.example.com</p>
+                    <p><strong>Phone:</strong> +1 (555) 234-5678</p>
+                    <p><strong>Address:</strong> 420 Explorer Way, Suite 300, San Francisco, CA 94107</p>
+                    <p><strong>Hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM</p>
+                </div>
+
+                <form id="contactForm" class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <p id="formFeedback" class="form-feedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Wanderlust Travel Recommendations. All rights reserved.</p>
+    </footer>
+
+    <script src="travel_recommendation.js"></script>
+</body>
+</html>
